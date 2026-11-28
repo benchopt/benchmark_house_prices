@@ -1,48 +1,34 @@
-Template for Benchopt Benchmark repositories
-=============================================
-|Build Template|
+House prices benchmark
+======================
+|Build Status| |Python 3.10+|
 
-This repo should be used with the following steps:
+Which method predicts house prices with the smallest error? This benchmark
+predicts the sale price of a home from its floor area, its location and its
+number of bedrooms. Every method trains on the same homes and is tested on the
+same held-out homes, and the main metric is the average price error (mean
+absolute error) in the currency of the dataset.
 
-1. Hit the `Use this template` button on the top of `this page <https://github.com/benchopt/template_benchmark>`_,
-2. Use the form to create a new GitHub repository with your benchmark name,
-3. Clone the newly created repository on your computer,
-4. Run ``python clean_template.py`` script that will remove instructions relative to
-   the template in ``README.rst`` and update it with your repo and org name.
-5. Edit the problem description in the ``README.rst``.
-6. Update ``objective.py`` and the files in ``datasets`` and ``solvers`` to create the benchmark.
-
-My Benchopt Benchmark
-=====================
-|Build Status| |Python 3.6+|
-
-Benchopt is a package to simplify and make more transparent and
-reproducible comparisons of ML methods on multiple datasets.
-This benchmark is dedicated to methods for **describe your problem**.
+It is a small, readable example of a `benchopt <https://benchopt.github.io>`_
+benchmark: add your method as one file in ``solvers/`` and see how it compares.
 
 Install
---------
-
-This benchmark can be run using the following commands:
+-------
 
 .. code-block::
 
    $ pip install -U benchopt
-   $ git clone https://github.com/#ORG/#BENCHMARK_NAME
-   $ benchopt run #BENCHMARK_NAME
+   $ git clone https://github.com/benchopt/benchmark_house_prices
+   $ benchopt run benchmark_house_prices
 
-Apart from the problem, options can be passed to ``benchopt run``, to restrict the benchmarks to some solvers or datasets, e.g.:
+Options restrict the run to some methods or datasets, for example:
 
 .. code-block::
 
-	$ benchopt run #BENCHMARK_NAME -s solver1 -d dataset2 --max-runs 10 --n-repetitions 10
+   $ benchopt run benchmark_house_prices -s "Linear regression" -d Ames
 
+Use ``benchopt run -h`` for more options, or visit https://benchopt.github.io.
 
-Use ``benchopt run -h`` for more details about these options, or visit https://benchopt.github.io/api.html.
-
-.. |Build Template| image:: https://github.com/benchopt/template_benchmark_ml/workflows/Tests/badge.svg
-   :target: https://github.com/benchopt/template_benchmark_ml/actions
-.. |Build Status| image:: https://github.com/#ORG/#BENCHMARK_NAME/workflows/Tests/badge.svg
-   :target: https://github.com/#ORG/#BENCHMARK_NAME/actions
-.. |Python 3.6+| image:: https://img.shields.io/badge/python-3.6%2B-blue
-   :target: https://www.python.org/downloads/release/python-360/
+.. |Build Status| image:: https://github.com/benchopt/benchmark_house_prices/workflows/Tests/badge.svg
+   :target: https://github.com/benchopt/benchmark_house_prices/actions
+.. |Python 3.10+| image:: https://img.shields.io/badge/python-3.10%2B-blue
+   :target: https://www.python.org/downloads/release/python-3100/

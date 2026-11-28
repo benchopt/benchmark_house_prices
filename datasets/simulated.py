@@ -1,44 +1,35 @@
 from benchopt import BaseDataset
 
-from sklearn.datasets import make_classification
+import numpy as np
+import pandas as pd
 
 
-# All datasets must be named `Dataset` and inherit from `BaseDataset`
 class Dataset(BaseDataset):
+    """Synthetic homes with the same columns as the real datasets."""
 
-    # Name to select the dataset in the CLI and to display the results.
     name = "Simulated"
 
-    # List of parameters to generate the datasets. The benchmark will consider
-    # the cross product for each key in the dictionary.
-    # Any parameters 'param' defined here is available as `self.param`.
     parameters = {
-        'n_samples, n_features': [
-            (1000, 100),
-            (5000, 10),
-        ],
-        'random_state': [27],
+        "n_samples": [1000],
+        "random_state": [27],
     }
 
-    # List of packages needed to run the dataset. See the corresponding
-    # section in objective.py
-    requirements = []
+    requirements = ["pandas"]
+
+    test_config = {"n_samples": 200}
 
     def get_data(self):
-        # The return arguments of this function are passed as keyword arguments
-        # to `Objective.set_data`. This defines the benchmark's
-        # API to pass data. It is customizable for each benchmark.
-        #
-        # Data splitting is handled by the `Objective.get_objective` method
-        # and `Objective.cv` property
-
-        # Generate pseudorandom data using `sklearn` for classification.
-        # Generating synthetic dataset
-        X, y = make_classification(
-            n_samples=self.n_samples, n_features=self.n_features,
-            n_informative=1, n_redundant=0, n_clusters_per_class=1,
-            random_state=self.random_state
-        )
-
-        # The dictionary defines the keyword arguments for `Objective.set_data`
-        return dict(X=X, y=y)
+        rng = np.random.default_rng(self.random_state)
+        n = self.n_samples
+        floor_area = rng.uniform(50, 250, n)
+        bedrooms = rng.integers(1, 6, n)
+        location = rng.choice(["north", "center", "south"], n)
+        premium = pd.Series(location).map(
+            {"north": 1.2, "center": 1.5, "south": 1.0}
+        ).to_numpy()
+        price = 1500 * floor_area * premium + 5000 * bedrooms
+        price += rng.normal(0, 20000, n)
+        X = pd.DataFrame(dict(
+            floor_area=floor_area, location=location, bedrooms=bedrooms
+        ))
+        return dict(X=X, y=pd.Series(price, name="price"))
