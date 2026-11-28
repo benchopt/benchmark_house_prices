@@ -8,6 +8,14 @@ number of bedrooms. Every method trains on the same homes and is tested on the
 same held-out homes, and the main metric is the average price error (mean
 absolute error) in the currency of the dataset.
 
+Datasets:
+
+- **Ames**: home sales in Ames, Iowa, described by floor area, location and
+  number of bedrooms, with prices in US dollars.
+- **California**: block groups from the 1990 California census, with the
+  median home value of each block in US dollars.
+- **Simulated**: synthetic homes, for quick tests without download.
+
 It is a small, readable example of a `benchopt <https://benchopt.github.io>`_
 benchmark: add your method as one file in ``solvers/`` and see how it compares.
 
